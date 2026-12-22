@@ -1,0 +1,26 @@
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
+  // tolerancesupply.com quote request form. Forwards to the CDAA lead intake (tolerance slot) through Cloudflare
+  // Access; the intake creates the ERPNext CRM Lead (BU Tolerance Supply, source Website - Tolerance).
+  // Secrets per environment (wrangler secret put [--env stg]): CF_ACCESS_CLIENT_ID, CF_ACCESS_CLIENT_SECRET.
+  "name": "tolerance-lead-form",
+  "main": "src/index.js",
+  "compatibility_date": "2026-08-16",
+  "observability": { "enabled": true },
+  "preview_urls": false,
+  "ratelimits": [
+    { "name": "CONTACT_LIMITER", "namespace_id": "1007", "simple": { "limit": 5, "period": 60 } }
+  ],
+  "vars": { "INTAKE_URL": "https://intake.cdaatech.com/v1/tolerance/leads" },
+  "env": {
+    "stg": {
+      "name": "tolerance-lead-form-stg",
+      "workers_dev": true,
+      "preview_urls": false,
+      "ratelimits": [
+        { "name": "CONTACT_LIMITER", "namespace_id": "1008", "simple": { "limit": 5, "period": 60 } }
+      ],
+      "vars": { "INTAKE_URL": "https://intake-stg.cdaatech.com/v1/tolerance/leads" }
+    }
+  }
+}
